@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;1,400&family=NATS&display=swap');
+
+/* ── dark (default) ── */
+:root {
+  --bg:         #010409;
+  --surface:    #0d1117;
+  --surface2:   #161b22;
+  --border:     #21262d;
+  --text:       #e6edf3;
+  --muted:      #7d8590;
+  --primary:    #c9d1d9;
+  --primary-dim: rgba(201, 209, 217, 0.07);
+  --sidebar-bg: #000000;
+  --accent:     #4361ee;
+  --accent-hover: #3451d1;
+  --auth-bg:    #010409;
+  --card-shadow: 0 0 0 1px rgba(255,255,255,0.04);
+
+  --font-body: 'Crimson Text', serif;
+  --font-ui:   'NATS', sans-serif;
+}
+
+/* ── light ── */
+[data-theme="light"] {
+  --bg:         #ffffff;
+  --surface:    #f6f8fa;
+  --surface2:   #eaeef2;
+  --border:     #d0d7de;
+  --text:       #1f2328;
+  --muted:      #656d76;
+  --primary:    #24292f;
+  --primary-dim: rgba(36, 41, 47, 0.05);
+  --sidebar-bg: #ffffff;
+  --accent:     #4361ee;
+  --accent-hover: #3451d1;
+  --auth-bg:    #f0f2f5;
+  --card-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 6px 24px rgba(0,0,0,0.08);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.6;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; font-size: inherit; }
+input, textarea { font-family: inherit; font-size: inherit; }
+
+/* ── theme transition ── */
+@keyframes _theme-reveal {
+  from { clip-path: circle(0% at 0% 100%); }
+  to   { clip-path: circle(150% at 0% 100%); }
+}
+
+::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: _theme-reveal 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  mix-blend-mode: normal;
+}
